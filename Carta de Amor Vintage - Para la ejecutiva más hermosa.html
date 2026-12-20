@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para la ejecutiva más hermosa</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Tipografía caligráfica y serif vintage -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================================================
+           VARIABLES Y ESTILOS BASE (Ambiente de vela / mesa vintage)
+           ========================================================= */
+        :root {
+            --bg-dark: #1a0d0a;
+            --bg-warm: #2e1510;
+            --candle-glow: rgba(218, 165, 85, 0.22);
+            --paper-base: #f5ebd6;
+            --paper-edge: #e2d1b1;
+            --paper-shadow: #cbb48b;
+            --gold-accent: #c89d54;
+            --gold-bright: #f2d08b;
+            --wax-base: #6e141e;
+            --wax-dark: #42080e;
+            --wax-highlight: #9c2532;
+            --ink-dark: #382418;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            width: 100%;
+            overflow-x: hidden;
+            background:
+                radial-gradient(circle at 50% 42%, var(--candle-glow) 0%, transparent 55%),
+                radial-gradient(ellipse at center, #3b1914 0%, #1d0d0a 58%, #0e0605 100%);
+            color: var(--ink-dark);
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        /* Viñeta cálida suave y textura de luz de vela */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            background: radial-gradient(circle at 50% 50%, transparent 35%, rgba(8, 3, 2, 0.72) 100%);
+            z-index: 1;
+            animation: candleFlicker 6s ease-in-out infinite alternate;
+        }
+
+        @keyframes candleFlicker {
+            0% { opacity: 0.92; }
+            25% { opacity: 0.98; }
+            50% { opacity: 0.89; }
+            75% { opacity: 0.96; }
+            100% { opacity: 0.91; }
+        }
+
+        .font-script {
+            font-family: 'Great Vibes', cursive;
+        }
+
+        .font-serif-vintage {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+        }
+
+        /* =========================================================
+           TEXTURA DE PAPEL ALGODÓN / PERGAMINO ANTIGUO
+           ========================================================= */
+        .paper-texture {
+            background-color: var(--paper-base);
+            background-image:
+                radial-gradient(circle at 20% 20%, rgba(255, 252, 244, 0.7) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(205, 178, 134, 0.25) 0%, transparent 55%),
+                repeating-linear-gradient(
+                    45deg,
+                    rgba(139, 107, 68, 0.025) 0px,
+                    rgba(139, 107, 68, 0.025) 1px,
+                    transparent 1px,
+                    transparent 3px
+                );
+        }
+
+        /* =========================================================
+           CAPA DE PARTÍCULAS AMBIENTALES (Bokeh dorado y mariposas)
+           ========================================================= */
+        #ambient-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 2;
+        }
+
+        .bokeh-particle {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 232, 168, 0.9) 0%, rgba(212, 160, 72, 0.35) 50%, transparent 75%);
+            opacity: 0;
+            animation: floatBokeh var(--duration, 12s) ease-in-out infinite;
+            animation-delay: var(--delay, 0s);
+        }
+
+        @keyframes floatBokeh {
+            0% {
+                transform: translateY(20px) translateX(0) scale(0.6);
+                opacity: 0;
+            }
+            20% {
+                opacity: var(--max-opacity, 0.55);
+            }
+            80% {
+                opacity: var(--max-opacity, 0.4);
+            }
+            100% {
+                transform: translateY(-110vh) translateX(var(--drift, 30px)) scale(1.1);
+                opacity: 0;
+            }
+        }
+
+        .ambient-butterfly {
+            position: absolute;
+            width: var(--size, 22px);
+            height: var(--size, 22px);
+            opacity: 0;
+            filter: drop-shadow(0 0 6px rgba(242, 208, 139, 0.65));
+            animation: butterflyDrift var(--duration, 18s) linear infinite;
+            animation-delay: var(--delay, 0s);
+        }
+
+        .ambient-butterfly svg {
+            width: 100%;
+            height: 100%;
+            animation: wingFlap 0.65s ease-in-out infinite alternate;
+            transform-origin: center;
+        }
+
+        @keyframes wingFlap {
+            0% { transform: scaleX(1) rotate(var(--tilt, -8deg)); }
+            100% { transform: scaleX(0.32) rotate(var(--tilt, -8deg)); }
+        }
+
+        @keyframes butterflyDrift {
+            0% {
+                transform: translate3d(-10vw, var(--start-y, 80vh), 0) rotate(12deg);
+                opacity: 0;
+            }
+            12% { opacity: 0.72; }
+            50% {
+                transform: translate3d(45vw, calc(var(--start-y, 80vh) - 25vh), 0) rotate(-10deg);
+            }
+            88% { opacity: 0.68; }
+            100% {
+                transform: translate3d(110vw, calc(var(--start-y, 80vh) - 50vh), 0) rotate(14deg);
+                opacity: 0;
+            }
+        }
+
+        /* Ráfaga de partículas al desplegar la carta */
+        .burst-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 60;
+            animation: burstOut var(--b-dur, 1.8s) cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes burstOut {
+            0% {
+                transform: translate(-50%, -50%) scale(0.3) rotate(0deg);
+                opacity: 1;
+            }
+            70% {
+                opacity: 0.9;
+            }
+            100% {
+                transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(var(--b-scale, 1.1)) rotate(var(--b-rot, 120deg));
+                opacity: 0;
+            }
+        }
+
+        /* =========================================================
+           ESCENA PRINCIPAL Y SOBRE 3D
+           ========================================================= */
+        .scene {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            perspective: 1400px;
+        }
+
+        .envelope-container {
+            position: relative;
+            width: 100%;
+            max-width: 470px;
+            aspect-ratio: 16 / 10.6;
+            cursor: pointer;
+            transform-style: preserve-3d;
+            transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease, filter 0.8s ease;
+            filter: drop-shadow(0 28px 45px rgba(0, 0, 0, 0.65));
+        }
+
+        .envelope-container:hover:not(.is-opening):not(.is-opened) {
+            transform: translateY(-6px) scale(1.015);
+        }
+
+        .envelope-container.is-hidden {
+            opacity: 0;
+            transform: translateY(45px) scale(0.92);
+            pointer-events: none;
+            filter: blur(4px);
+        }
+
+        /* Cuerpo trasero del sobre */
+        .envelope-back {
+            position: absolute;
+            inset: 0;
+            border-radius: 6px;
+            background: linear-gradient(145deg, #d8c49e 0%, #c7af83 100%);
+            box-shadow: inset 0 0 28px rgba(92, 62, 30, 0.35);
+            z-index: 1;
+        }
+
+        /* Carta interior que se desliza hacia arriba */
+        .letter-inside {
+            position: absolute;
+            left: 5%;
+            right: 5%;
+            bottom: 6%;
+            height: 88%;
+            border-radius: 4px;
+            padding: 1.5rem 1.4rem;
+            border: 1px solid rgba(182, 145, 86, 0.55);
+            box-shadow: 0 -4px 18px rgba(42, 24, 12, 0.22);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            z-index: 2;
+            transform: translateY(0);
+            transition: transform 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+            overflow: hidden;
+        }
+
+        .letter-inside::before {
+            content: '';
+            position: absolute;
+            inset: 7px;
+            border: 1px solid rgba(196, 154, 82, 0.38);
+            pointer-events: none;
+        }
+
+        .envelope-container.slide-letter .letter-inside {
+            transform: translateY(-62%);
+        }
+
+        /* Solapas laterales e inferior del frente del sobre */
+        .envelope-front-flaps {
+            position: absolute;
+            inset: 0;
+            z-index: 3;
+            pointer-events: none;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .flap-left {
+            position: absolute;
+            inset: 0;
+            clip-path: polygon(0 0, 52% 52%, 0 100%);
+            background: linear-gradient(125deg, #efe3ca 0%, #dfc9a2 100%);
+            filter: drop-shadow(2px 0 4px rgba(60, 38, 18, 0.14));
+        }
+
+        .flap-right {
+            position: absolute;
+            inset: 0;
+            clip-path: polygon(100% 0, 48% 52%, 100% 100%);
+            background: linear-gradient(235deg, #ede0c4 0%, #d8c199 100%);
+            filter: drop-shadow(-2px 0 4px rgba(60, 38, 18, 0.14));
+        }
+
+        .flap-bottom {
+            position: absolute;
+            inset: 0;
+            clip-path: polygon(0 100%, 50% 45%, 100% 100%);
+            background: linear-gradient(0deg, #f6edd8 0%, #e4d1af 100%);
+            border-bottom: 1px solid rgba(198, 158, 92, 0.55);
+            box-shadow: inset 0 1px 0 rgba(255, 250, 235, 0.8);
+        }
+
+        /* Líneas doradas delicadas en el frente del sobre */
+        .envelope-gold-trim {
+            position: absolute;
+            inset: 8px;
+            border: 1px solid rgba(200, 157, 84, 0.42);
+            border-radius: 3px;
+            z-index: 4;
+            pointer-events: none;
+        }
+
+        /* Inscripción caligráfica en el frente del sobre */
+        .envelope-label {
+            position: absolute;
+            bottom: 11%;
+            left: 6%;
+            right: 6%;
+            text-align: center;
+            z-index: 5;
+            pointer-events: none;
+            color: #54311e;
+            text-shadow: 0 1px 1px rgba(255, 248, 232, 0.75);
+        }
+
+        /* =========================================================
+           SOLAPA SUPERIOR (OREJA) EN 3D
+           ========================================================= */
+        .flap-top {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 58%;
+            transform-origin: top center;
+            transform-style: preserve-3d;
+            transition: transform 0.95s cubic-bezier(0.35, 0, 0.25, 1), z-index 0s linear 0.45s;
+            z-index: 6;
+            pointer-events: none;
+        }
+
+        .flap-top-face {
+            position: absolute;
+            inset: 0;
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+
+        .flap-top-front {
+            background: linear-gradient(180deg, #f8f0de 0%, #e5d2b0 78%, #d7bf95 100%);
+            filter: drop-shadow(0 8px 14px rgba(48, 28, 12, 0.28));
+        }
+
+        /* Ribete dorado fino en la solapa */
+        .flap-top-front::after {
+            content: '';
+            position: absolute;
+            inset: 4px;
+            clip-path: polygon(2% 2%, 98% 2%, 50% 96%);
+            border: 1px solid rgba(200, 157, 84, 0.5);
+            background: transparent;
+        }
+
+        .flap-top-back {
+            transform: rotateX(180deg);
+            background: linear-gradient(180deg, #cfb88f 0%, #e6d6b8 100%);
+        }
+
+        .envelope-container.open-flap .flap-top {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        /* =========================================================
+           SELLO DE LACRE VINO TINTO CON MARIPOSA
+           ========================================================= */
+        .wax-seal-btn {
+            position: absolute;
+            top: 52%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 78px;
+            height: 78px;
+            border-radius: 50%;
+            z-index: 8;
+            border: none;
+            padding: 0;
+            cursor: pointer;
+            background: radial-gradient(circle at 32% 28%, var(--wax-highlight) 0%, var(--wax-base) 54%, var(--wax-dark) 100%);
+            box-shadow:
+                0 8px 20px rgba(24, 4, 8, 0.58),
+                0 0 0 3px rgba(158, 42, 54, 0.35),
+                inset 0 2px 6px rgba(255, 195, 185, 0.32),
+                inset 0 -4px 10px rgba(34, 4, 8, 0.65);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: sealPulse 2.8s ease-in-out infinite;
+            transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease, filter 0.55s ease;
+        }
+
+        .wax-seal-btn::before {
+            content: '';
+            position: absolute;
+            inset: 6px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(242, 208, 139, 0.42);
+            box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.4);
+        }
+
+        @keyframes sealPulse {
+            0%, 100% {
+                box-shadow:
+                    0 8px 20px rgba(24, 4, 8, 0.58),
+                    0 0 0 3px rgba(218, 165, 85, 0.18),
+                    0 0 16px rgba(242, 208, 139, 0.22),
+                    inset 0 2px 6px rgba(255, 195, 185, 0.32),
+                    inset 0 -4px 10px rgba(34, 4, 8, 0.65);
+                transform: translate(-50%, -50%) scale(1);
+            }
+            50% {
+                box-shadow:
+                    0 10px 26px rgba(24, 4, 8, 0.68),
+                    0 0 0 6px rgba(242, 208, 139, 0.24),
+                    0 0 28px rgba(242, 208, 139, 0.48),
+                    inset 0 2px 8px rgba(255, 220, 200, 0.42),
+                    inset 0 -4px 10px rgba(34, 4, 8, 0.65);
+                transform: translate(-50%, -50%) scale(1.06);
+            }
+        }
+
+        /* Paso 1: El sello brilla, crece ligeramente y se desvanece */
+        .wax-seal-btn.breaking {
+            animation: none;
+            transform: translate(-50%, -50%) scale(1.38);
+            opacity: 0;
+            filter: brightness(1.85) drop-shadow(0 0 22px rgba(242, 208, 139, 0.9));
+            pointer-events: none;
+        }
+
+        /* =========================================================
+           CARTA DESPLEGADA EN PRIMER PLANO (OVERLAY ELEGANTE)
+           ========================================================= */
+        .letter-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 40;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.25rem;
+            overflow-y: auto;
+            background: rgba(16, 7, 5, 0.68);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .letter-overlay.visible {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .letter-sheet {
+            position: relative;
+            width: 100%;
+            max-width: 680px;
+            max-height: 92vh;
+            overflow-y: auto;
+            border-radius: 6px;
+            padding: 2.5rem 2rem 2.2rem;
+            border: 1px solid rgba(196, 155, 86, 0.62);
+            box-shadow:
+                0 30px 70px rgba(0, 0, 0, 0.75),
+                0 0 40px rgba(218, 165, 85, 0.14),
+                inset 0 0 45px rgba(178, 144, 96, 0.22);
+            transform: translateY(45px) scale(0.88);
+            filter: blur(6px);
+            opacity: 0;
+            transition:
+                transform 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 0.85s ease,
+                filter 0.85s ease;
+        }
+
+        .letter-overlay.visible .letter-sheet {
+            transform: translateY(0) scale(1);
+            filter: blur(0);
+            opacity: 1;
+        }
+
+        /* Marco interior dorado */
+        .letter-sheet::before {
+            content: '';
+            position: absolute;
+            inset: 12px;
+            border: 1px solid rgba(196, 155, 86, 0.42);
+            border-radius: 3px;
+            pointer-events: none;
+        }
+
+        /* Animación escalonada de los párrafos (Paso 5) */
+        .stagger-item {
+            opacity: 0;
+            transform: translateY(14px);
+            transition: opacity 0.85s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .stagger-item.reveal {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Scrollbar sutil dentro de la carta en pantallas pequeñas */
+        .letter-sheet::-webkit-scrollbar {
+            width: 5px;
+        }
+        .letter-sheet::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .letter-sheet::-webkit-scrollbar-thumb {
+            background: rgba(186, 146, 86, 0.45);
+            border-radius: 999px;
+        }
+
+        @media (max-width: 640px) {
+            .letter-sheet {
+                padding: 2rem 1.45rem 1.8rem;
+            }
+            .wax-seal-btn {
+                width: 68px;
+                height: 68px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Capa de partículas ambientales (bokeh dorado y mariposas) -->
+    <div id="ambient-layer" aria-hidden="true"></div>
+
+    <!-- Escena principal con el sobre cerrado -->
+    <main class="scene">
+        <div id="envelope" class="envelope-container" role="button" aria-label="Abrir carta para la ejecutiva más hermosa" tabindex="0">
+
+            <!-- Fondo trasero del sobre -->
+            <div class="envelope-back"></div>
+
+            <!-- Carta interior asomándose al abrirse -->
+            <div class="letter-inside paper-texture">
+                <span class="font-script text-2xl sm:text-3xl text-[#603922] mt-1">
+                    Para la ejecutiva más hermosa:
+                </span>
+                <div class="w-16 h-[1px] bg-[#c89d54] my-2"></div>
+                <p class="font-serif-vintage text-xs sm:text-sm italic text-[#6d4f37] line-clamp-2 px-3">
+                    A veces me detengo en medio del día y pienso en lo increíblemente bien que me siento a tu lado...
+                </p>
+            </div>
+
+            <!-- Solapas laterales e inferior -->
+            <div class="envelope-front-flaps">
+                <div class="flap-left"></div>
+                <div class="flap-right"></div>
+                <div class="flap-bottom"></div>
+            </div>
+
+            <!-- Borde dorado delicado -->
+            <div class="envelope-gold-trim"></div>
+
+            <!-- Inscripción exterior en el frente del sobre -->
+            <div class="envelope-label">
+                <p class="font-script text-[1.6rem] sm:text-[2.15rem] leading-tight tracking-wide">
+                    Para la ejecutiva más hermosa
+                </p>
+            </div>
+
+            <!-- Solapa superior (oreja) con rotación 3D -->
+            <div class="flap-top">
+                <div class="flap-top-face flap-top-front"></div>
+                <div class="flap-top-face flap-top-back"></div>
+            </div>
+
+            <!-- Sello de lacre vino tinto con relieve de mariposa en SVG -->
+            <button id="wax-seal" class="wax-seal-btn" type="button" aria-label="Romper el sello de lacre para abrir la carta">
+                <svg viewBox="0 0 64 64" class="w-10 h-10 sm:w-11 sm:h-11" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="butterflyGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#f8e3ae"/>
+                            <stop offset="50%" stop-color="#d4a355"/>
+                            <stop offset="100%" stop-color="#9e6d2c"/>
+                        </linearGradient>
+                    </defs>
+                    <!-- Ala superior izquierda -->
+                    <path d="M31 29 C23 15, 10 12, 9 23 C8 31, 18 35, 31 33 Z" fill="url(#butterflyGold)" opacity="0.95"/>
+                    <!-- Ala inferior izquierda -->
+                    <path d="M31 34 C22 36, 14 43, 18 50 C22 55, 29 48, 31 39 Z" fill="url(#butterflyGold)" opacity="0.88"/>
+                    <!-- Ala superior derecha -->
+                    <path d="M33 29 C41 15, 54 12, 55 23 C56 31, 46 35, 33 33 Z" fill="url(#butterflyGold)" opacity="0.95"/>
+                    <!-- Ala inferior derecha -->
+                    <path d="M33 34 C42 36, 50 43, 46 50 C42 55, 35 48, 33 39 Z" fill="url(#butterflyGold)" opacity="0.88"/>
+                    <!-- Cuerpo de la mariposa -->
+                    <path d="M32 22 C33.5 22, 34 25, 34 32 C34 40, 33 47, 32 48 C31 47, 30 40, 30 32 C30 25, 30.5 22, 32 22 Z" fill="#f7e2b2"/>
+                    <!-- Antenas -->
+                    <path d="M31 22 C29 17, 26 15, 24 16" stroke="#f7e2b2" stroke-width="1.3" stroke-linecap="round"/>
+                    <path d="M33 22 C35 17, 38 15, 40 16" stroke="#f7e2b2" stroke-width="1.3" stroke-linecap="round"/>
+                    <!-- Detalles sutiles en las alas -->
+                    <circle cx="17" cy="23" r="1.8" fill="#5e111a" opacity="0.55"/>
+                    <circle cx="47" cy="23" r="1.8" fill="#5e111a" opacity="0.55"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Indicación elegante debajo del sobre -->
+        <p id="hint-text" class="mt-6 text-[#ebd3a7]/80 font-serif-vintage italic text-sm sm:text-base tracking-widest transition-opacity duration-500">
+            Toca el sello para abrir
+        </p>
+    </main>
+
+    <!-- Carta desplegada en primer plano -->
+    <section id="letter-overlay" class="letter-overlay" aria-hidden="true">
+        <div id="letter-sheet" class="letter-sheet paper-texture">
+            <!-- Ornamento superior -->
+            <div class="stagger-item flex justify-center mb-2">
+                <svg viewBox="0 0 120 22" class="w-28 h-5 text-[#c89d54]" fill="currentColor">
+                    <path d="M60 3 C64 8, 70 11, 78 11 C70 11, 64 14, 60 19 C56 14, 50 11, 42 11 C50 11, 56 8, 60 3 Z" opacity="0.85"/>
+                    <rect x="8" y="10.5" width="30" height="1" opacity="0.55"/>
+                    <rect x="82" y="10.5" width="30" height="1" opacity="0.55"/>
+                </svg>
+            </div>
+
+            <!-- Saludo principal -->
+            <header class="stagger-item text-center mb-6 sm:mb-7">
+                <h1 class="font-script text-4xl sm:text-5xl text-[#5a3320] leading-tight">
+                    Para la ejecutiva más hermosa:
+                </h1>
+                <div class="w-24 h-[1px] bg-gradient-to-r from-transparent via-[#c89d54] to-transparent mx-auto mt-3"></div>
+            </header>
+
+            <!-- Cuerpo de la carta -->
+            <article class="font-serif-vintage text-lg sm:text-[1.22rem] leading-[1.85] text-[#3a2519] space-y-5 text-left">
+                <p class="stagger-item">
+                    A veces me detengo en medio del día y pienso en lo increíblemente bien que me siento a tu lado. Contigo el mundo se vuelve más tranquilo, más cálido y más bonito. Me basta escucharte, compartir un momento contigo o simplemente ver la luz tan especial que tienes para que todo cobre sentido.
+                </p>
+                <p class="stagger-item">
+                    No sabes lo profundamente agradecido que estoy con Dios por haberte puesto en mi camino. De entre tantos momentos y tantos lugares, Él decidió cruzar nuestras vidas, y cada día le doy gracias por ese regalo tan grande que es tenerte. Tenerte cerca es una bendición que valoro con todo mi corazón.
+                </p>
+                <p class="stagger-item">
+                    Me encanta muchísimo tu forma de ser, tu inteligencia, esa fuerza y elegancia tan admirables con las que enfrentas cada reto, y esa esencia tan única que te hace brillar dondequiera que vayas. Cada pequeño detalle tuyo me enamora un poco más y me confirma la suerte tan inmensa que tengo de coincidir contigo.
+                </p>
+                <p class="stagger-item italic font-medium text-[#52321e]">
+                    Quiero que nunca lo olvides ni por un segundo: te amo demasiado. Eres una mujer extraordinaria e invaluable en mi vida, y mereces absolutamente todo lo bonito de este mundo.
+                </p>
+            </article>
+
+            <!-- Cierre romántico -->
+            <footer class="stagger-item mt-8 sm:mt-10 text-right pr-1 sm:pr-3">
+                <p class="font-script text-3xl sm:text-4xl text-[#5a3320]">
+                    Con todo mi amor, hoy y siempre.
+                </p>
+            </footer>
+
+            <!-- Botón discreto y elegante para volver a guardar la carta -->
+            <div class="stagger-item mt-8 pt-5 border-t border-[#c89d54]/30 flex justify-center">
+                <button id="close-btn" type="button" class="px-5 py-2.5 rounded-full border border-[#b58a45]/60 text-[#613c24] hover:bg-[#c89d54]/15 active:scale-95 transition-all duration-300 font-serif-vintage italic text-base tracking-wide cursor-pointer">
+                    Volver a guardar en el sobre
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        /* =========================================================
+           REFERENCIAS DEL DOM Y ESTADO DE LA ANIMACIÓN
+           ========================================================= */
+        const ambientLayer = document.getElementById('ambient-layer');
+        const envelope = document.getElementById('envelope');
+        const waxSeal = document.getElementById('wax-seal');
+        const hintText = document.getElementById('hint-text');
+        const letterOverlay = document.getElementById('letter-overlay');
+        const closeBtn = document.getElementById('close-btn');
+        const staggerItems = Array.from(document.querySelectorAll('.stagger-item'));
+
+        let isAnimating = false;
+        let isOpened = false;
+
+        /* =========================================================
+           1. GENERADOR DE PARTÍCULAS AMBIENTALES (Bokeh + Mariposas)
+           ========================================================= */
+        function createAmbientParticles() {
+            // 18 luces doradas tipo bokeh
+            for (let i = 0; i < 18; i++) {
+                const dot = document.createElement('div');
+                dot.className = 'bokeh-particle';
+                const size = 6 + Math.random() * 14;
+                dot.style.width = `${size}px`;
+                dot.style.height = `${size}px`;
+                dot.style.left = `${Math.random() * 100}%`;
+                dot.style.bottom = `${-10 + Math.random() * 25}%`;
+                dot.style.setProperty('--duration', `${11 + Math.random() * 12}s`);
+                dot.style.setProperty('--delay', `${Math.random() * 10}s`);
+                dot.style.setProperty('--drift', `${-45 + Math.random() * 90}px`);
+                dot.style.setProperty('--max-opacity', `${0.25 + Math.random() * 0.42}`);
+                ambientLayer.appendChild(dot);
+            }
+
+            // 6 mariposas doradas en SVG flotando suavemente
+            const butterflySVG = `
+                <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M31 29 C23 15, 10 12, 9 23 C8 31, 18 35, 31 33 Z" fill="#f3d28c" opacity="0.82"/>
+                    <path d="M31 34 C22 36, 14 43, 18 50 C22 55, 29 48, 31 39 Z" fill="#d9a857" opacity="0.78"/>
+                    <path d="M33 29 C41 15, 54 12, 55 23 C56 31, 46 35, 33 33 Z" fill="#f3d28c" opacity="0.82"/>
+                    <path d="M33 34 C42 36, 50 43, 46 50 C42 55, 35 48, 33 39 Z" fill="#d9a857" opacity="0.78"/>
+                    <rect x="30.8" y="22" width="2.4" height="24" rx="1.2" fill="#fbe8ba"/>
+                </svg>
+            `;
+
+            for (let i = 0; i < 6; i++) {
+                const bf = document.createElement('div');
+                bf.className = 'ambient-butterfly';
+                bf.innerHTML = butterflySVG;
+                bf.style.setProperty('--size', `${16 + Math.random() * 14}px`);
+                bf.style.setProperty('--start-y', `${28 + Math.random() * 62}vh`);
+                bf.style.setProperty('--duration', `${16 + Math.random() * 14}s`);
+                bf.style.setProperty('--delay', `${i * 3.1}s`);
+                bf.style.setProperty('--tilt', `${-12 + Math.random() * 24}deg`);
+                ambientLayer.appendChild(bf);
+            }
+        }
+
+        /* =========================================================
+           2. RÁFAGA DE PARTÍCULAS DORADAS AL DESPLEGAR LA CARTA
+           ========================================================= */
+        function triggerGoldenBurst() {
+            const cx = window.innerWidth / 2;
+            const cy = window.innerHeight / 2;
+            const total = 26;
+
+            for (let i = 0; i < total; i++) {
+                const p = document.createElement('div');
+                p.className = 'burst-particle';
+                const angle = (Math.PI * 2 * i) / total + (Math.random() - 0.5) * 0.3;
+                const dist = 110 + Math.random() * Math.min(window.innerWidth, 420) * 0.65;
+                const tx = Math.cos(angle) * dist;
+                const ty = Math.sin(angle) * dist - 40;
+
+                p.style.left = `${cx}px`;
+                p.style.top = `${cy}px`;
+                p.style.setProperty('--tx', `${tx}px`);
+                p.style.setProperty('--ty', `${ty}px`);
+                p.style.setProperty('--b-dur', `${1.4 + Math.random() * 0.9}s`);
+                p.style.setProperty('--b-rot', `${-120 + Math.random() * 240}deg`);
+                p.style.setProperty('--b-scale', `${0.8 + Math.random() * 0.6}`);
+
+                if (i % 5 === 0) {
+                    // Mini mariposa dorada en la ráfaga
+                    p.style.width = '20px';
+                    p.style.height = '20px';
+                    p.innerHTML = `<svg viewBox="0 0 64 64" fill="#f6d892"><path d="M31 29 C23 15, 10 12, 9 23 C8 31, 18 35, 31 33 Z"/><path d="M31 34 C22 36, 14 43, 18 50 C22 55, 29 48, 31 39 Z"/><path d="M33 29 C41 15, 54 12, 55 23 C56 31, 46 35, 33 33 Z"/><path d="M33 34 C42 36, 50 43, 46 50 C42 55, 35 48, 33 39 Z"/></svg>`;
+                } else {
+                    const size = 5 + Math.random() * 8;
+                    p.style.width = `${size}px`;
+                    p.style.height = `${size}px`;
+                    p.style.borderRadius = '50%';
+                    p.style.background = 'radial-gradient(circle, #fff3c9 0%, #e0ab4f 65%, transparent 100%)';
+                }
+
+                document.body.appendChild(p);
+                setTimeout(() => p.remove(), 2400);
+            }
+        }
+
+        /* =========================================================
+           3. SECUENCIA DE APERTURA PASO A PASO
+           ========================================================= */
+        function wait(ms) {
+            return new Promise((resolve) => setTimeout(resolve, ms));
+        }
+
+        async function openLetterSequence() {
+            if (isAnimating || isOpened) return;
+            isAnimating = true;
+            hintText.style.opacity = '0';
+
+            // Paso 1: El sello de lacre brilla, se agranda y se desvanece
+            waxSeal.classList.add('breaking');
+            await wait(480);
+
+            // Paso 2: La solapa superior del sobre se levanta y gira en 3D
+            envelope.classList.add('open-flap');
+            await wait(780);
+
+            // Paso 3: La carta interior se desliza hacia arriba saliendo del sobre
+            envelope.classList.add('slide-letter');
+            await wait(950);
+
+            // Paso 4: Ocultamos el sobre suavemente y desplegamos la carta en primer plano
+            envelope.classList.add('is-hidden');
+            letterOverlay.classList.add('visible');
+            letterOverlay.setAttribute('aria-hidden', 'false');
+            triggerGoldenBurst();
+
+            // Paso 5: Aparición escalonada de los párrafos
+            staggerItems.forEach((item, idx) => {
+                setTimeout(() => {
+                    item.classList.add('reveal');
+                }, 320 + idx * 240);
+            });
+
+            await wait(900);
+            isOpened = true;
+            isAnimating = false;
+        }
+
+        /* =========================================================
+           4. SECUENCIA DE CIERRE (VOLVER A GUARDAR EN EL SOBRE)
+           ========================================================= */
+        async function closeLetterSequence() {
+            if (isAnimating || !isOpened) return;
+            isAnimating = true;
+
+            // Ocultar párrafos y overlay
+            staggerItems.forEach((item) => item.classList.remove('reveal'));
+            letterOverlay.classList.remove('visible');
+            letterOverlay.setAttribute('aria-hidden', 'true');
+            await wait(650);
+
+            // Mostrar nuevamente el sobre con la carta afuera
+            envelope.classList.remove('is-hidden');
+            await wait(350);
+
+            // Deslizar la carta de vuelta adentro
+            envelope.classList.remove('slide-letter');
+            await wait(850);
+
+            // Cerrar la solapa superior en 3D
+            envelope.classList.remove('open-flap');
+            await wait(750);
+
+            // Restaurar el sello de lacre con mariposa
+            waxSeal.classList.remove('breaking');
+            hintText.style.opacity = '1';
+
+            await wait(400);
+            isOpened = false;
+            isAnimating = false;
+        }
+
+        // Eventos táctiles y de clic
+        waxSeal.addEventListener('click', (e) => {
+            e.stopPropagation();
+            openLetterSequence();
+        });
+        envelope.addEventListener('click', openLetterSequence);
+        envelope.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                openLetterSequence();
+            }
+        });
+        closeBtn.addEventListener('click', closeLetterSequence);
+
+        // Iniciar partículas ambientales al cargar
+        window.addEventListener('load', createAmbientParticles);
+    </script>
+</body>
+</html>
